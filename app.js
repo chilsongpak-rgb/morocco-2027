@@ -6,7 +6,7 @@ const mapLink=(q,label='구글지도')=>'<a class="maplink" href="'+e(mapUrl(q))
 const dateLabel=d=>d.slice(5).replace('-','.');
 let trip, state, selected=0, view='home', installPrompt, storageOK=true, draft=null, toastTimer;
 const KEY='pt-masil:morocco-2027:personal:v1';
-const APP_VERSION='2.0';
+const APP_VERSION='2.0.1';
 const UPDATE_FILES=['index.html','app.js','style.css','trip.json','manifest.webmanifest','icon-192.png','icon-512.png','cover.png'];
 let appUpdating=false, appUpdateMessage='';
 const defaultChecks=['여권·항공권','여행자 보험 정보','카메라·렌즈','예비 배터리·충전기','메모리카드·백업 저장장치','휴대폰·eSIM','보온 의류·편한 신발','복용약·처방 정보'];
@@ -164,7 +164,7 @@ function photoSlotContent(item,key){
  return '<div class="photo-title"><strong>기억용 사진</strong><small>'+photos.length+' / '+PHOTO_LIMIT+'장 · 썸네일</small></div>'+
  (photos.length?'<div class="photo-strip" aria-label="기억용 사진 목록">'+photos.map((p,i)=>'<div class="photo-tile"><button type="button" class="photo-zoom" data-photo-view="'+e(p.id)+'" aria-label="사진 '+(i+1)+' 확대"><img src="'+e(p.thumb)+'" alt="경유지 사진 '+(i+1)+'"></button><small>'+e(p.photoName||'사진 '+(i+1))+'</small><button type="button" class="btn warn photo-delete" data-photo-remove="'+e(p.id)+'" aria-label="사진 '+(i+1)+' 삭제">삭제</button></div>').join('')+'</div><p class="muted">좌우로 밀어서 더 보기 · 사진을 누르면 확대</p>':'<p class="muted">장소를 기억할 사진을 남겨 보세요.</p>')+
  (full?'<p class="status">10장까지 추가했습니다. 다른 사진을 넣으려면 한 장을 삭제하세요.</p>':'<div class="row photo-actions"><label class="btn photo-picker">사진 촬영<input type="file" accept="image/*" capture="environment" data-photo-target="'+e(key)+'" data-photo-source="camera" aria-label="사진 촬영"></label><label class="btn photo-picker">갤러리에서 추가<input type="file" accept="image/*" multiple data-photo-target="'+e(key)+'" data-photo-source="gallery" aria-label="갤러리에서 사진 여러 장 선택"></label></div>')+
- photos.filter(p=>originalPhotos.has(p.id)).map(p=>{const original=originalPhotos.get(p.id);return '<div class="photo-original"><p>직접 촬영한 원본: '+e(original.name)+' · 갤러리에 없다면 이 화면을 떠나기 전에 저장하세요.</p><div class="row"><a class="btn" href="'+e(original.url)+'" download="'+e(original.name)+'" data-photo-original>원본 파일 저장</a><button type="button" class="btn" data-photo-share="'+e(p.id)+'">원본 공유·저장</button></div></div>'}).join('')+
+ photos.filter(p=>originalPhotos.has(p.id)).map(p=>{const original=originalPhotos.get(p.id);return '<div class="photo-original"><p>직접 촬영한 원본: '+e(original.name)+' · 아래 버튼으로 갤러리에 저장할 수 있습니다.</p><div class="row"><a class="btn" href="'+e(original.url)+'" download="'+e(original.name)+'" data-photo-original>원본 파일 저장</a><button type="button" class="btn" data-photo-share="'+e(p.id)+'">원본 공유·저장</button></div></div>'}).join('')+
  '<p class="status photo-status" role="status">'+(photos.length?'기존 사진은 유지되며 새 사진이 추가됩니다.':'원본은 휴대폰 갤러리에서 관리하세요.')+'</p>';
 }
 function photoStatus(slot,message){const status=slot?.querySelector('.photo-status');if(status)status.textContent=message;toast(message)}
