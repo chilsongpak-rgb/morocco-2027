@@ -86,3 +86,6 @@ button:active,.maplink:active{filter:brightness(.88);transform:translateY(1px)}
 .photo-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.photo-dialog-head strong{overflow-wrap:anywhere}
 .photo-dialog img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#e4ebe4;border-radius:9px}.photo-dialog p{margin-top:10px}
 .photo-slot[data-busy] .photo-picker{opacity:.6;pointer-events:none}
+
+/* Live shared notices */
+#live-panel{margin:0 0 14px}.live-status{margin:0 0 12px;padding:12px 14px}.live-status .row{align-items:center}.live-status .btn{min-height:44px}.live-status .muted{overflow-wrap:anywhere}.urgent-panel{background:#fce6e3;border:2px solid #a12d25;border-radius:14px;padding:12px;margin-bottom:12px}.urgent-panel h2{color:#921b15;margin-bottom:8px}.urgent-card{border:2px solid #a12d25!important;background:#fff5f3!important}.urgent-card strong{color:#921b15}.notice-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 9px}.urgent-card .btn,.notice .btn{margin-top:10px}.urgent-card small,.notice small{display:block;margin-top:7px}
