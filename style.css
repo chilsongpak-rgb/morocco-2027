@@ -66,3 +66,10 @@ button:active,.maplink:active{filter:brightness(.88);transform:translateY(1px)}
 
 /* Show the complete route map without clipping on every screen. */
 .travel-cover{display:flex;flex-direction:column;min-height:0}.cover-photo{background:#dbe8ed;min-height:0}.cover-photo img{display:block;width:100%;height:auto;min-height:0;object-fit:contain;object-position:center}.cover-content{align-self:stretch}.cover-credit{background:#142e2be6}
+
+/* Private waypoint thumbnail controls */
+.photo-slot{border:1px solid var(--line);background:#f7f9f3;border-radius:12px;padding:12px;margin:14px 0}
+.photo-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.photo-actions{margin-top:10px;align-items:stretch}.photo-picker{position:relative;overflow:hidden;cursor:pointer;flex:1 1 135px;min-height:48px}.photo-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.photo-picker:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+.photo-preview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:7px 0}.photo-preview img{width:clamp(110px,34vw,155px);height:auto;max-height:155px;object-fit:contain;border-radius:9px;background:#e4ebe4;flex:none}.photo-preview>div{flex:1;min-width:125px;overflow-wrap:anywhere}.photo-preview .btn{margin-top:8px}
+.photo-original{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}.photo-original p{font-size:.92rem;margin-bottom:8px}.photo-status{overflow-wrap:anywhere}
