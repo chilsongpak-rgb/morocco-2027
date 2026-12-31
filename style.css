@@ -63,3 +63,6 @@
 button:active,.maplink:active{filter:brightness(.88);transform:translateY(1px)}
 
 #action-confirm h3{margin-bottom:10px}#action-confirm p{overflow-wrap:anywhere}#action-confirm .row{justify-content:flex-end}.install-guide ol{padding-left:1.4em;line-height:1.7;margin:8px 0 14px}.install-guide input{margin-top:6px}.install-guide p{margin-top:8px}
+
+/* Show the complete route map without clipping on every screen. */
+.travel-cover{display:flex;flex-direction:column;min-height:0}.cover-photo{background:#dbe8ed;min-height:0}.cover-photo img{display:block;width:100%;height:auto;min-height:0;object-fit:contain;object-position:center}.cover-content{align-self:stretch}.cover-credit{background:#142e2be6}
