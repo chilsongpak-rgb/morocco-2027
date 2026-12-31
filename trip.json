@@ -1,0 +1,481 @@
+{
+  "schema": 1,
+  "tripId": "morocco-2027",
+  "title": "2027 모로코 사진여행",
+  "updated": "2026-12-31",
+  "start": "2027-01-19",
+  "end": "2027-02-03",
+  "summary": "15박 16일 · 현지 13박 · 기내 2박 · 10명",
+  "places": {
+    "casablanca": {
+      "name": "카사블랑카",
+      "en": "Casablanca",
+      "lat": 33.5731,
+      "lon": -7.5898,
+      "description": "대서양 항구와 현대적인 도시 건축.",
+      "landmarks": [
+        {
+          "name": "하산 2세 모스크",
+          "query": "Hassan II Mosque Casablanca",
+          "description": "바다와 맞닿은 대형 모스크의 외관과 광장."
+        },
+        {
+          "name": "코르니슈 해안",
+          "query": "La Corniche Casablanca",
+          "description": "대서양의 파도와 산책길."
+        },
+        {
+          "name": "구 메디나",
+          "query": "Old Medina Casablanca",
+          "description": "시장과 오래된 도시 골목."
+        }
+      ]
+    },
+    "essaouira": {
+      "name": "에사우이라",
+      "en": "Essaouira",
+      "lat": 31.5085,
+      "lon": -9.7595,
+      "description": "바다를 마주한 성벽, 어항과 하얀 골목.",
+      "landmarks": [
+        {
+          "name": "에사우이라 어항",
+          "query": "Port of Essaouira",
+          "description": "푸른 어선, 어부의 작업과 갈매기."
+        },
+        {
+          "name": "스칼라 성벽",
+          "query": "Skala de la Ville Essaouira",
+          "description": "성벽과 대서양의 파도."
+        },
+        {
+          "name": "메디나 골목",
+          "query": "Medina of Essaouira",
+          "description": "흰 벽과 파란 문, 시장의 일상."
+        }
+      ]
+    },
+    "marrakech": {
+      "name": "마라케시",
+      "en": "Marrakech",
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "description": "붉은 성벽과 활기찬 메디나.",
+      "landmarks": [
+        {
+          "name": "제마 엘프나 광장",
+          "query": "Jemaa el-Fnaa Marrakech",
+          "description": "광장과 저녁 시장의 변화."
+        },
+        {
+          "name": "쿠투비아 모스크",
+          "query": "Koutoubia Mosque Marrakech",
+          "description": "미나렛과 도시 풍경 (외관)."
+        },
+        {
+          "name": "메디나 수크",
+          "query": "Souks Marrakech Medina",
+          "description": "직물과 공예품, 좁은 골목."
+        }
+      ]
+    },
+    "ait": {
+      "name": "아이트벤하두",
+      "en": "Ait Benhaddou",
+      "lat": 31.047,
+      "lon": -7.13,
+      "description": "흙벽 건축과 언덕 위 전통 마을.",
+      "landmarks": [
+        {
+          "name": "크사르 아이트벤하두",
+          "query": "Ksar of Ait Benhaddou",
+          "description": "흙으로 지은 성곽 마을의 층층이 이어진 건물."
+        },
+        {
+          "name": "마을 전망",
+          "query": "Ait Benhaddou viewpoint",
+          "description": "마을과 주변 강변 풍경."
+        }
+      ]
+    },
+    "dades": {
+      "name": "다데스 협곡",
+      "en": "Dades Gorge",
+      "lat": 31.538,
+      "lon": -5.925,
+      "description": "암석층과 굽은 산길이 빚어낸 협곡.",
+      "landmarks": [
+        {
+          "name": "다데스 협곡",
+          "query": "Dades Gorge Morocco",
+          "description": "깊은 협곡과 굽은 도로 풍경."
+        },
+        {
+          "name": "몽키 핑거스 암석",
+          "query": "Monkey Fingers Dades Valley",
+          "description": "독특한 암석의 질감과 형태."
+        }
+      ]
+    },
+    "merzouga": {
+      "name": "메르주가",
+      "en": "Merzouga",
+      "lat": 31.08,
+      "lon": -4.01,
+      "description": "사하라 사막의 모래언덕과 모래 결.",
+      "landmarks": [
+        {
+          "name": "에르그 셰비",
+          "query": "Erg Chebbi Morocco",
+          "description": "모래언덕의 사선과 빛의 변화."
+        },
+        {
+          "name": "메르주가 마을",
+          "query": "Merzouga Morocco",
+          "description": "사막 마을의 생활 풍경."
+        }
+      ]
+    },
+    "fes": {
+      "name": "페스",
+      "en": "Fes",
+      "lat": 34.0331,
+      "lon": -5.0003,
+      "description": "오래된 메디나와 전통 장인들의 작업.",
+      "landmarks": [
+        {
+          "name": "밥 부즈루드",
+          "query": "Bab Boujloud Fes",
+          "description": "푸른 문과 메디나 입구."
+        },
+        {
+          "name": "슈아라 무두질 공방",
+          "query": "Chouara Tannery Fes",
+          "description": "전통 가죽 염색 작업과 색채."
+        },
+        {
+          "name": "페스 메디나",
+          "query": "Fes el Bali Morocco",
+          "description": "복잡한 골목과 수공예 상점."
+        }
+      ]
+    },
+    "meknes": {
+      "name": "메크네스",
+      "en": "Meknes",
+      "lat": 33.8935,
+      "lon": -5.5473,
+      "description": "역사적인 성문과 왕도 도시 풍경.",
+      "landmarks": [
+        {
+          "name": "밥 만수르",
+          "query": "Bab Mansour Meknes",
+          "description": "장식 타일을 지닌 성문 외관."
+        },
+        {
+          "name": "엘 헤딤 광장",
+          "query": "Place El Hedim Meknes",
+          "description": "광장의 일상과 상점."
+        },
+        {
+          "name": "메크네스 메디나",
+          "query": "Medina of Meknes",
+          "description": "전통 골목과 시장."
+        }
+      ]
+    }
+  },
+  "route": [
+    {
+      "city": "casablanca",
+      "day": 1,
+      "stay": "1박"
+    },
+    {
+      "city": "essaouira",
+      "day": 2,
+      "stay": "1박"
+    },
+    {
+      "city": "marrakech",
+      "day": 3,
+      "stay": "2박"
+    },
+    {
+      "city": "ait",
+      "day": 5,
+      "stay": "1박"
+    },
+    {
+      "city": "dades",
+      "day": 6,
+      "stay": "2박"
+    },
+    {
+      "city": "merzouga",
+      "day": 8,
+      "stay": "2박"
+    },
+    {
+      "city": "fes",
+      "day": 10,
+      "stay": "2박"
+    },
+    {
+      "city": "meknes",
+      "day": 12,
+      "stay": "1박"
+    },
+    {
+      "city": "casablanca",
+      "day": 13,
+      "stay": "1박"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-01-19",
+      "title": "인천 출발",
+      "city": null,
+      "events": [
+        "23:40 인천공항 T1 출발 · EK323"
+      ],
+      "stay": "기내 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-20",
+      "title": "카사블랑카",
+      "city": "casablanca",
+      "events": [
+        "05:05 두바이 T3 도착",
+        "07:25 두바이 T3 출발 · EK751",
+        "12:10 카사블랑카 CMN T2 도착",
+        "카사블랑카 체류"
+      ],
+      "stay": "카사블랑카 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-21",
+      "title": "에사우이라",
+      "city": "essaouira",
+      "events": [
+        "카사블랑카 → 에사우이라",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "에사우이라 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-22",
+      "title": "마라케시",
+      "city": "marrakech",
+      "events": [
+        "에사우이라 → 마라케시",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "마라케시 2박 중 1번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-23",
+      "title": "마라케시",
+      "city": "marrakech",
+      "events": [
+        "마라케시 체류"
+      ],
+      "stay": "마라케시 2박 중 2번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-24",
+      "title": "아이트벤하두",
+      "city": "ait",
+      "events": [
+        "마라케시 → 아이트벤하두",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "아이트벤하두 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-25",
+      "title": "다데스 협곡",
+      "city": "dades",
+      "events": [
+        "아이트벤하두 → 다데스 협곡",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "다데스 협곡 2박 중 1번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-26",
+      "title": "다데스 협곡",
+      "city": "dades",
+      "events": [
+        "다데스 협곡 체류"
+      ],
+      "stay": "다데스 협곡 2박 중 2번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-27",
+      "title": "메르주가",
+      "city": "merzouga",
+      "events": [
+        "다데스 협곡 → 메르주가",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "메르주가 2박 중 1번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-28",
+      "title": "메르주가",
+      "city": "merzouga",
+      "events": [
+        "메르주가 체류"
+      ],
+      "stay": "메르주가 2박 중 2번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-29",
+      "title": "페스",
+      "city": "fes",
+      "events": [
+        "메르주가 → 페스",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "페스 2박 중 1번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-30",
+      "title": "페스",
+      "city": "fes",
+      "events": [
+        "페스 체류"
+      ],
+      "stay": "페스 2박 중 2번째 밤",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-01-31",
+      "title": "메크네스",
+      "city": "meknes",
+      "events": [
+        "페스 → 메크네스",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "메크네스 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-02-01",
+      "title": "카사블랑카",
+      "city": "casablanca",
+      "events": [
+        "메크네스 → 카사블랑카",
+        "세부 이동·촬영 시각 미정"
+      ],
+      "stay": "카사블랑카 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-02-02",
+      "title": "귀국 출발",
+      "city": "casablanca",
+      "events": [
+        "14:10 카사블랑카 CMN T2 출발 · EK752"
+      ],
+      "stay": "기내 1박",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    },
+    {
+      "date": "2027-02-03",
+      "title": "인천 도착",
+      "city": null,
+      "events": [
+        "01:40 두바이 T3 도착",
+        "04:45 두바이 T3 출발 · EK324",
+        "18:10 인천공항 T1 도착"
+      ],
+      "stay": "귀국",
+      "hotel": "",
+      "meeting": "",
+      "notice": ""
+    }
+  ],
+  "announcements": [],
+  "flights": [
+    {
+      "label": "가는 편",
+      "total": "총 21시간 30분 · 두바이 환승 2시간 20분",
+      "legs": [
+        {
+          "flight": "EK0323",
+          "departure": "1/19 23:40 인천 ICN T1",
+          "arrival": "1/20 05:05 두바이 DXB T3",
+          "duration": "10시간 25분"
+        },
+        {
+          "flight": "EK0751",
+          "departure": "1/20 07:25 두바이 DXB T3",
+          "arrival": "1/20 12:10 카사블랑카 CMN T2",
+          "duration": "8시간 45분"
+        }
+      ]
+    },
+    {
+      "label": "오는 편",
+      "total": "총 19시간 · 두바이 환승 3시간 5분",
+      "legs": [
+        {
+          "flight": "EK0752",
+          "departure": "2/2 14:10 카사블랑카 CMN T2",
+          "arrival": "2/3 01:40 두바이 DXB T3",
+          "duration": "7시간 30분"
+        },
+        {
+          "flight": "EK0324",
+          "departure": "2/3 04:45 두바이 DXB T3",
+          "arrival": "2/3 18:10 인천 ICN T1",
+          "duration": "8시간 25분"
+        }
+      ]
+    }
+  ]
+}
