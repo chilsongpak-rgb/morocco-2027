@@ -1,4 +1,4 @@
-const CACHE='pt-masil-morocco-v10-multiple-photos-copy1';
+const CACHE='pt-masil-morocco-v11-auto-original';
 const FILES=['./','./index.html','./style.css','./app.js','./trip.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./cover.png'];
 const scope=new URL(self.registration.scope);
 const assetURLs=new Set(FILES.map(p=>new URL(p,scope).href));

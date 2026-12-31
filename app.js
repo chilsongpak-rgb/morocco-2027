@@ -6,14 +6,14 @@ const mapLink=(q,label='구글지도')=>'<a class="maplink" href="'+e(mapUrl(q))
 const dateLabel=d=>d.slice(5).replace('-','.');
 let trip, state, selected=0, view='home', installPrompt, storageOK=true, draft=null, toastTimer;
 const KEY='pt-masil:morocco-2027:personal:v1';
-const APP_VERSION='2.0.1';
+const APP_VERSION='2.0.2';
 const UPDATE_FILES=['index.html','app.js','style.css','trip.json','manifest.webmanifest','icon-192.png','icon-512.png','cover.png'];
 let appUpdating=false, appUpdateMessage='';
 const defaultChecks=['여권·항공권','여행자 보험 정보','카메라·렌즈','예비 배터리·충전기','메모리카드·백업 저장장치','휴대폰·eSIM','보온 의류·편한 신발','복용약·처방 정보'];
 const defaultChecklist=()=>defaultChecks.map((name,i)=>({id:'default-'+i,name,done:false}));
 const fresh=()=>({schema:1,tripId:'morocco-2027',notes:{},entries:{},checks:{},checklist:defaultChecklist(),large:false});
 let editingCheckId=null, exportFile=null, pendingRestore=null, installedThisSession=false;
-const THUMB_MAX=30000,PHOTO_LIMIT=10;let newPhotos=[];const originalPhotos=new Map();let personalDB=null;const MIGRATED_KEY=KEY+':indexeddb';
+const THUMB_MAX=30000,PHOTO_LIMIT=10;let newPhotos=[];let personalDB=null;const MIGRATED_KEY=KEY+':indexeddb';
 const defaultAirline='에미레이트항공', defaultCabin='일반석', defaultBaggage='무료 수하물 2개 (첨부표 기준)';
 function openPersonalDB(){return new Promise((resolve,reject)=>{if(!globalThis.indexedDB){reject(Error('IndexedDB unavailable'));return}const req=indexedDB.open('morocco-2027-personal',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('records'))req.result.createObjectStore('records')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('저장소가 다른 창에서 사용 중입니다.'))})}
 function dbRead(db){return new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly'),r=tx.objectStore('records').get('personal');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
@@ -155,8 +155,14 @@ let pendingGps=null;
 async function addEntry(name,memo='',gps=null,photos=[]){const d=day().date,old=state.entries[d]||[];const item={id:uid(),name:name.trim(),memo,time:new Date().toISOString(),lat:gps?.lat??null,lon:gps?.lon??null,photos:normalizePhotos({photos})};state.entries[d]=[...old,item];if(await save())return item;state.entries[d]=old;return null}
 function validThumb(v){return typeof v==='string'&&v.length<=THUMB_MAX&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:''}
 function normalizePhotos(item){const raw=Array.isArray(item?.photos)?item.photos:item?.thumb?[{thumb:item.thumb,photoName:item.photoName}]:[];const used=new Set();return raw.filter(x=>x&&validThumb(x.thumb)).slice(0,PHOTO_LIMIT).map(x=>{let id=typeof x.id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x.id)?x.id:uid();if(used.has(id))id=uid();used.add(id);return {id,thumb:x.thumb,photoName:typeof x.photoName==='string'?x.photoName.slice(0,250):''}})}
-function clearOriginal(id){const p=originalPhotos.get(id);if(p){URL.revokeObjectURL(p.url);originalPhotos.delete(id)}}
-function clearPhotoTransient(){for(const id of originalPhotos.keys())clearOriginal(id);newPhotos=[]}
+function clearPhotoTransient(){newPhotos=[]}
+function requestOriginalDownload(file,name){
+ let url,link;
+ try{
+  url=URL.createObjectURL(file);link=document.createElement('a');link.href=url;link.download=name;link.hidden=true;document.body.append(link);link.click();return true
+ }catch{return false}
+ finally{link?.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}
+}
 function findPhotoEntry(key){return key?(state.entries[day().date]||[]).find(x=>x.id===key):null}
 function photoSlot(item){const key=item?.id||'';return '<div class="photo-slot" data-photo-slot="'+e(key)+'">'+photoSlotContent(item,key)+'</div>'}
 function photoSlotContent(item,key){
@@ -164,8 +170,7 @@ function photoSlotContent(item,key){
  return '<div class="photo-title"><strong>기억용 사진</strong><small>'+photos.length+' / '+PHOTO_LIMIT+'장 · 썸네일</small></div>'+
  (photos.length?'<div class="photo-strip" aria-label="기억용 사진 목록">'+photos.map((p,i)=>'<div class="photo-tile"><button type="button" class="photo-zoom" data-photo-view="'+e(p.id)+'" aria-label="사진 '+(i+1)+' 확대"><img src="'+e(p.thumb)+'" alt="경유지 사진 '+(i+1)+'"></button><small>'+e(p.photoName||'사진 '+(i+1))+'</small><button type="button" class="btn warn photo-delete" data-photo-remove="'+e(p.id)+'" aria-label="사진 '+(i+1)+' 삭제">삭제</button></div>').join('')+'</div><p class="muted">좌우로 밀어서 더 보기 · 사진을 누르면 확대</p>':'<p class="muted">장소를 기억할 사진을 남겨 보세요.</p>')+
  (full?'<p class="status">10장까지 추가했습니다. 다른 사진을 넣으려면 한 장을 삭제하세요.</p>':'<div class="row photo-actions"><label class="btn photo-picker">사진 촬영<input type="file" accept="image/*" capture="environment" data-photo-target="'+e(key)+'" data-photo-source="camera" aria-label="사진 촬영"></label><label class="btn photo-picker">갤러리에서 추가<input type="file" accept="image/*" multiple data-photo-target="'+e(key)+'" data-photo-source="gallery" aria-label="갤러리에서 사진 여러 장 선택"></label></div>')+
- photos.filter(p=>originalPhotos.has(p.id)).map(p=>{const original=originalPhotos.get(p.id);return '<div class="photo-original"><p>직접 촬영한 원본: '+e(original.name)+' · 아래 버튼으로 갤러리에 저장할 수 있습니다.</p><div class="row"><a class="btn" href="'+e(original.url)+'" download="'+e(original.name)+'" data-photo-original>원본 파일 저장</a><button type="button" class="btn" data-photo-share="'+e(p.id)+'">원본 공유·저장</button></div></div>'}).join('')+
- '<p class="status photo-status" role="status">'+(photos.length?'기존 사진은 유지되며 새 사진이 추가됩니다.':'원본은 휴대폰 갤러리에서 관리하세요.')+'</p>';
+ '<p class="status photo-status" role="status">'+(photos.length?'기존 사진은 유지됩니다. 직접 촬영한 원본은 자동 다운로드를 요청합니다.':'직접 촬영 시 원본 자동 다운로드를 요청합니다. 갤러리 또는 다운로드 폴더를 확인하세요.')+'</p>';
 }
 function photoStatus(slot,message){const status=slot?.querySelector('.photo-status');if(status)status.textContent=message;toast(message)}
 function previewWaypointPhoto(button){const slot=button.closest('.photo-slot'),item=findPhotoEntry(slot.dataset.photoSlot),photos=item?item.photos:newPhotos,p=photos.find(x=>x.id===button.dataset.photoView);if(!p)return;const dialog=document.createElement('dialog');dialog.className='photo-dialog';dialog.innerHTML='<div class="photo-dialog-head"><strong>'+e(p.photoName||'기억용 사진')+'</strong><button type="button" class="btn" aria-label="확대 닫기">닫기</button></div><img src="'+e(p.thumb)+'" alt="확대한 기억용 사진"><p class="muted">저장된 썸네일 확대 보기 · 고화질 원본은 갤러리에서 확인하세요.</p>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{dialog.remove();button.focus()},{once:true});dialog.showModal()}
@@ -186,25 +191,25 @@ async function chooseWaypointPhoto(input){
  const item=findPhotoEntry(key);if(key&&!item)return;const photos=item?item.photos:newPhotos;
  const available=PHOTO_LIMIT-photos.length;if(available<=0){photoStatus(slot,'최대 10장까지 저장할 수 있습니다.');return}
  const request=Symbol();slot._photoRequest=request;slot.dataset.busy='true';slot.querySelectorAll('input,button').forEach(x=>x.disabled=true);photoStatus(slot,'사진을 준비하는 중…');
- const added=[],originals=[],errors=[];
+ const added=[],errors=[];let downloadRequested=0,downloadFailed=0;
  try{
   for(const file of files.slice(0,available)){
    try{
-    const thumb=await makeThumbnail(file);if(!slot.isConnected||slot._photoRequest!==request)return;
     const id=uid(),extension=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif'})[file.type]||(/\.([a-zA-Z0-9]{1,5})$/.exec(file.name||'')?.[1])||'jpg';
     const photoName=source==='camera'?'morocco-'+day().date+'-'+Date.now()+'-'+id.slice(0,6)+'.'+extension:String(file.name||'경유지 사진').slice(0,250);
-    added.push({id,thumb,photoName});if(source==='camera')originals.push({id,name:photoName,file});
+    if(source==='camera'&&(!file.type||file.type.startsWith('image/'))){if(requestOriginalDownload(file,photoName))downloadRequested++;else downloadFailed++}
+    const thumb=await makeThumbnail(file);if(!slot.isConnected||slot._photoRequest!==request)return;
+    added.push({id,thumb,photoName});
    }catch(err){errors.push(err.message)}
   }
-  if(!added.length){photoStatus(slot,'사진 추가 실패: '+(errors[0]||'사진을 읽을 수 없습니다.'));return}
+  if(!added.length){photoStatus(slot,'사진 추가 실패: '+(errors[0]||'사진을 읽을 수 없습니다.')+(downloadRequested?' · 원본 다운로드 요청은 진행되었습니다. 다운로드 폴더를 확인하세요.':''));return}
   if(!slot.isConnected||slot._photoRequest!==request)return;
   const next=[...photos,...added];
   if(item){item.photos=next;if(!await save()){item.photos=photos;photoStatus(slot,'사진 저장 실패: 기존 사진은 유지됩니다. 저장공간을 확인하세요.');return}}
   else newPhotos=next;
   if(!slot.isConnected)return;
-  for(const original of originals)originalPhotos.set(original.id,{name:original.name,url:URL.createObjectURL(original.file),file:original.file});
   slot.innerHTML=photoSlotContent(item,key);
-  photoStatus(slot,added.length+'장 추가 완료 · 총 '+next.length+'장'+(files.length>available?' · 10장 초과 선택분은 제외했습니다.':'')+(errors.length?' · '+errors.length+'장 읽기 실패.':'')+(source==='camera'?' · 원본 저장 여부를 확인하세요.':item?'':' · 경유지 저장을 누르세요.'));
+  photoStatus(slot,added.length+'장 추가 완료 · 총 '+next.length+'장'+(files.length>available?' · 10장 초과 선택분은 제외했습니다.':'')+(errors.length?' · '+errors.length+'장 읽기 실패.':'')+(source==='camera'?(downloadRequested?' · 원본 자동 다운로드 요청 · 갤러리 또는 다운로드 폴더 확인':'')+(downloadFailed?' · 원본 다운로드 요청 실패. 기본 카메라로 촬영 후 갤러리에서 추가하세요.':'')+(item?'':' · 경유지 저장을 누르세요.'):item?'':' · 경유지 저장을 누르세요.'));
  }catch(err){photoStatus(slot,'사진 추가 실패: '+err.message)}
  finally{if(slot.isConnected&&slot._photoRequest===request){delete slot.dataset.busy;input.value='';slot.querySelectorAll('input,button').forEach(x=>x.disabled=false)}}
 }
@@ -216,13 +221,9 @@ function removeWaypointPhoto(button){
   const next=photos.filter(p=>p.id!==id);if(next.length===photos.length)return;
   slot.dataset.busy='true';slot.querySelectorAll('input,button').forEach(x=>x.disabled=true);
   try{if(item){item.photos=next;if(!await save()){item.photos=photos;photoStatus(slot,'삭제 실패: 기존 사진을 유지했습니다.');return}}else newPhotos=next;
-   clearOriginal(id);slot.innerHTML=photoSlotContent(item,key);photoStatus(slot,'사진 삭제 완료 · 나머지 '+next.length+'장 유지');
+   slot.innerHTML=photoSlotContent(item,key);photoStatus(slot,'사진 삭제 완료 · 나머지 '+next.length+'장 유지');
   }finally{delete slot.dataset.busy;slot.querySelectorAll('input,button').forEach(x=>x.disabled=false)}
  })
-}
-async function shareWaypointPhoto(button){
- const original=originalPhotos.get(button.dataset.photoShare),slot=button.closest('.photo-slot');if(!original){photoStatus(slot,'공유할 원본이 없습니다.');return}
- try{const file=new File([original.file],original.name,{type:original.file.type});if(!navigator.canShare?.({files:[file]}))throw Error('unsupported');await navigator.share({files:[file],title:original.name});photoStatus(slot,'원본 공유 요청 완료 · 선택한 저장 위치를 확인하세요.')}catch(err){photoStatus(slot,err.name==='AbortError'?'원본 공유가 취소되었습니다.':'이 브라우저의 공유 기능을 사용할 수 없습니다. 원본 파일 저장 버튼을 이용하세요.')}
 }
 function prepareFile(name,body,mime,target='#record-result'){
  const panel=$(target);if(!panel){toast('파일을 준비할 화면이 없습니다.');return}
@@ -293,7 +294,7 @@ function showDraft(){draft=JSON.parse(JSON.stringify(trip));$('#draft-editor').i
 function flightInput(fi,li,key,label,value){return '<div class="field"><label>'+e(label)+'<input type="text" data-flight-index="'+fi+'" data-leg-index="'+li+'" data-flight-field="'+key+'" value="'+e(value)+'"></label></div>'}
 function draftFlights(){$('#draft-flights').innerHTML=draft.flights.map((f,fi)=>'<div class="card flight"><h3>'+e(f.label)+'</h3>'+flightInput(fi,-1,'airline','항공사',f.airline??defaultAirline)+flightInput(fi,-1,'total','총 소요시간 · 환승 정보',f.total)+f.legs.map((l,li)=>'<div class="entry"><h3>'+(li+1)+'번째 비행 구간</h3>'+flightInput(fi,li,'flight','항공편 번호',l.flight)+flightInput(fi,li,'departure','출발 날짜·시각·공항·터미널',l.departure)+flightInput(fi,li,'arrival','도착 날짜·시각·공항·터미널',l.arrival)+flightInput(fi,li,'duration','비행시간',l.duration)+flightInput(fi,li,'cabin','좌석 등급',l.cabin??defaultCabin)+flightInput(fi,li,'baggage','수하물 허용량',l.baggage??defaultBaggage)+'</div>').join('')+'</div>').join('')}
 function draftFields(i){const d=draft.days[i];$('#draft-fields').innerHTML='<div class="field"><label>확정 일정 (한 줄씩)<textarea data-draft="events">'+e(d.events.join('\n'))+'</textarea></label></div><div class="field"><label>호텔 이름·주소<input type="text" data-draft="hotel" value="'+e(d.hotel)+'"></label></div><div class="field"><label>집합 정보<input type="text" data-draft="meeting" value="'+e(d.meeting)+'"></label></div><div class="field"><label>당일 공지<textarea data-draft="notice">'+e(d.notice)+'</textarea></label></div>'}
-document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b){if(ev.target.closest('#file-download'))fileStatus('다운로드를 요청했습니다. 기기의 다운로드 폴더를 확인하세요.');else if(ev.target.closest('[data-photo-original]'))toast('원본 파일 저장 요청 완료 · 갤러리 또는 다운로드 폴더를 확인하세요.');else if(ev.target.closest('#install-open'))toast('새 탭을 엽니다. 설치가 제한되면 주소를 일반 브라우저에 붙여 넣으세요.');else if(ev.target.closest('.maplink'))toast('구글지도를 엽니다.');return}const id=b.id;
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b){if(ev.target.closest('#file-download'))fileStatus('다운로드를 요청했습니다. 기기의 다운로드 폴더를 확인하세요.');else if(ev.target.closest('#install-open'))toast('새 탭을 엽니다. 설치가 제한되면 주소를 일반 브라우저에 붙여 넣으세요.');else if(ev.target.closest('.maplink'))toast('구글지도를 엽니다.');return}const id=b.id;
  if(b.dataset.tab){pendingGps=null;setView(b.dataset.tab);return}
  if(b.dataset.view){pendingGps=null;setView(b.dataset.view);if(b.dataset.scroll)document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.day!==undefined){pendingGps=null;changeDay(+b.dataset.day);return}
@@ -301,7 +302,6 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  if(b.dataset.candidate!==undefined){let l=trip.places[day().city].landmarks[+b.dataset.candidate];setView('notes');$('#entry-name').value=l.name;$('#entry-memo').focus();toast('실제 방문했다면 메모를 넣고 저장하세요.');return}
  if(b.dataset.photoView!==undefined){previewWaypointPhoto(b);return}
  if(b.dataset.photoRemove!==undefined){removeWaypointPhoto(b);return}
- if(b.dataset.photoShare!==undefined){await shareWaypointPhoto(b);return}
  if(b.dataset.delete){const date=day().date,id=b.dataset.delete,item=(state.entries[date]||[]).find(x=>x.id===id);if(!item){toast('삭제할 기록이 없습니다.');return}confirmAction('“'+item.name+'” 경유지 기록을 삭제할까요? 장소, 메모, 썸네일이 함께 삭제됩니다. 갤러리 원본은 유지됩니다.',async()=>{const old=state.entries[date]||[];state.entries[date]=old.filter(x=>x.id!==id);if(await save()){render();toast('경유지 기록이 삭제되었습니다.')}else{state.entries[date]=old;render();toast('삭제 실패: 기존 기록을 유지했습니다.')}});return}
  if(id==='delete-note'){const date=day().date;if(!state.notes[date]){toast('삭제할 메모가 없습니다.');return}confirmAction(dateLabel(date)+' 일일 메모를 삭제할까요? 경유지 기록은 유지됩니다.',async()=>{const old=state.notes[date];delete state.notes[date];if(await save()){render();toast('메모가 삭제되었습니다.')}else{state.notes[date]=old;render();toast('삭제 실패: 기존 메모를 유지했습니다.')}});return}
  if(b.dataset.scroll){document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -331,7 +331,7 @@ document.addEventListener('change',async ev=>{let t=ev.target;if(t.dataset.photo
 document.addEventListener('submit',async ev=>{
  if(ev.target.id==='check-add-form'){ev.preventDefault();const el=$('#check-add-name'),name=el.value.trim();if(!name){toast('준비물 이름을 입력하세요.');return}if(state.checklist.length>=500){toast('준비물은 최대 500개까지 저장할 수 있습니다.');return}state.checklist.push({id:uid(),name,done:false});const ok=await save();el.value='';renderChecklist();if(ok)toast('새 준비물 추가 완료');return}
  if(ev.target.id==='check-edit-form'){ev.preventDefault();const name=$('#check-edit-name').value.trim(),item=state.checklist.find(x=>x.id===editingCheckId);if(!name||!item){toast('준비물 이름을 입력하세요.');return}item.name=name;editingCheckId=null;const ok=await save();renderChecklist();if(ok)toast('준비물 수정 완료');return}
- if(ev.target.id!=='entry-form')return;ev.preventDefault();let name=$('#entry-name').value.trim();if(!name){toast('장소 이름을 입력하세요.');return}if($('#entry-form .photo-slot')?.dataset.busy){toast('사진을 준비하고 있습니다. 잠시 기다려 주세요.');return}const form=ev.target;if(form.dataset.saving)return;form.dataset.saving='true';const submit=form.querySelector('[type="submit"]');if(submit)submit.disabled=true;const captured=newPhotos.slice();const saved=await addEntry(name,$('#entry-memo').value,pendingGps,captured);if(saved){const originals=captured.map(p=>[p.id,originalPhotos.get(p.id)]).filter(x=>x[1]);for(const [id] of originals)originalPhotos.delete(id);pendingGps=null;render();if(originals.length){const slot=Array.from(document.querySelectorAll('.photo-slot')).find(x=>x.dataset.photoSlot===saved.id);if(slot){for(const [id,original] of originals)originalPhotos.set(id,original);slot.innerHTML=photoSlotContent(saved,saved.id)}else for(const [,original] of originals)URL.revokeObjectURL(original.url)}toast('경유지를 저장했습니다.')}else{delete form.dataset.saving;if(submit)submit.disabled=false;toast('저장하지 못했습니다. 메모와 사진을 유지하고 있으니 저장공간을 확인하세요.')}});
+ if(ev.target.id!=='entry-form')return;ev.preventDefault();let name=$('#entry-name').value.trim();if(!name){toast('장소 이름을 입력하세요.');return}if($('#entry-form .photo-slot')?.dataset.busy){toast('사진을 준비하고 있습니다. 잠시 기다려 주세요.');return}const form=ev.target;if(form.dataset.saving)return;form.dataset.saving='true';const submit=form.querySelector('[type="submit"]');if(submit)submit.disabled=true;const captured=newPhotos.slice();const saved=await addEntry(name,$('#entry-memo').value,pendingGps,captured);if(saved){pendingGps=null;render();toast('경유지를 저장했습니다.')}else{delete form.dataset.saving;if(submit)submit.disabled=false;toast('저장하지 못했습니다. 메모와 사진을 유지하고 있으니 저장공간을 확인하세요.')}});
 window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();installPrompt=ev;updateInstallState()});window.addEventListener('appinstalled',()=>{installedThisSession=true;installPrompt=null;const el=$('#install-help');if(el)el.hidden=true;updateInstallState('홈 화면 설치 완료');toast('홈 화면 설치 완료')});window.matchMedia?.('(display-mode: standalone)').addEventListener?.('change',()=>updateInstallState());window.addEventListener('online',updateOffline);window.addEventListener('offline',updateOffline);
 async function boot(){try{const res=await fetch('./trip.json');if(!res.ok)throw Error();trip=await res.json();state=await loadPersonal();selected=todayIdx();const reloadUrl=new URL(location.href);const afterUpdate=reloadUrl.searchParams.has('app-reload');if(afterUpdate){view='info';appUpdateMessage='최신 앱 파일 확인 및 다시 불러오기 완료 · 버전 '+APP_VERSION;reloadUrl.searchParams.delete('app-reload');history.replaceState(null,'',reloadUrl.href)}render();if(afterUpdate)toast(appUpdateMessage);if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(updateOffline).catch(()=>{})}catch(err){main.innerHTML='<div class="card"><h2>앱을 불러올 수 없습니다.</h2><p>'+e(err.message||'처음 실행할 때 인터넷 연결이 필요합니다.')+'</p><button class="btn" onclick="location.reload()">다시 시도</button></div>'}}
 boot();
